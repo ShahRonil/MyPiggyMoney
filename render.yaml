@@ -1,0 +1,11 @@
+# Optional Blueprint — import in Render: Dashboard → Blueprints → New Blueprint from repo
+# Or create a Static Site manually (same build + publish path below).
+
+staticSites:
+  - name: mypiggymoney-web
+    buildCommand: npm install --no-audit --no-fund && NODE_OPTIONS=--max-old-space-size=4096 npm run build:web
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
